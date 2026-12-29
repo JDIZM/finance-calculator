@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for AI agents and contributors working in this repo. See `README.md` for the
-fuller project overview and component/test notes.
+project overview and `docs/development.md` for the component and test notes.
 
 ## What this is
 
