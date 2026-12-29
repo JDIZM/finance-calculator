@@ -45,7 +45,7 @@ pnpm install   # re-resolves @jdizm/finance-calculator from the registry
 
 The library auto-publishes on GitHub Release:
 
-1. Open a PR on `JDIZM/compound-interest` with the new calc + version bump.
+1. Open a PR on `JDIZM/compound-interest` with the new calculator. Do not change the version: the release workflow does that.
 2. Merge to main.
 3. Create a GitHub Release tagged `vX.Y.Z`. The library's [release workflow](https://github.com/JDIZM/compound-interest/blob/main/.github/workflows/release.yml) runs tests, updates `package.json`, and `npm publish`es.
 4. Bump this repo's `@jdizm/finance-calculator` pin in `package.json` and `pnpm install`.
@@ -145,6 +145,7 @@ pnpm lint          # eslint --fix
 pnpm test:unit     # all vitest specs with coverage
 pnpm build         # the e2e suite needs a build first
 pnpm test:e2e      # previews the build + runs cypress
+pnpm test:e2e:dev  # opens Cypress against the dev server, no build needed
 pnpm build-storybook
 ```
 
@@ -152,4 +153,4 @@ pnpm build-storybook
 
 `.github/workflows/node.yml` runs lint, `format:check`, type-check, build and the unit tests on every pull request and on pushes to `main`, with Node 24. It does not run the Cypress suite.
 
-`.github/workflows/chromatic.yml` builds Storybook for a visual check. It runs only on demand.
+`.github/workflows/chromatic.yml` builds Storybook for a visual check. It runs on demand, when a pull request gets the `visual-review` label, and for each published release.
