@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="96">
+
 # Finance Calculator demo site
 
 Five free money calculators that run in your browser: [financecalculator.dev](https://www.financecalculator.dev/).
