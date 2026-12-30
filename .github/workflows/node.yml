@@ -23,4 +23,5 @@ jobs:
       - run: pnpm format:check
       - run: pnpm type-check
       - run: pnpm build
+      - run: pnpm test:sitemap
       - run: pnpm test:unit

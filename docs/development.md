@@ -5,7 +5,7 @@ How this site is built, for people who change its code. To run the site, see the
 ## Stack
 
 - [Vue 3](https://vuejs.org/) + [TypeScript 5.9](https://www.typescriptlang.org/)
-- [Vike](https://vike.dev/) 0.4 + [vike-vue](https://vike.dev/vike-vue) — file-based routing, prerendered SSG for `/` and `/404`, client-side rendering for calculator routes via `+config.ts { prerender: false }`. Client routing is enabled in the root `pages/+config.ts`.
+- [Vike](https://vike.dev/) 0.4 + [vike-vue](https://vike.dev/vike-vue) — file-based routing, every page prerendered to static HTML (SSG). Client routing is enabled in the root `pages/+config.ts`.
 - [Vite](https://vitejs.dev/) 7 dev + build
 - [Tailwind CSS v3](https://tailwindcss.com/) with the chunky Montserrat design system. Self-hosted fonts via `@fontsource-variable/montserrat` (latin subset only, variable weight) + `@fontsource/poppins` (latin subset, weights 400/500/600/700).
 - [VueUse](https://vueuse.org/) for reactive helpers
@@ -62,7 +62,7 @@ The library auto-publishes on GitHub Release:
 | `/fire` | `pages/fire/+Page.vue` | FIRE number + years to FIRE |
 | `/404` | `pages/_error/+Page.vue` | 404 / error fallback with chunky hero + all 5 calculator cards |
 
-The landing page and 404 are prerendered (SSG). Calculator pages opt out of prerender via `+config.ts { prerender: false }` since they're purely client-reactive.
+Every page is prerendered (SSG). The host serves only the static files in `dist/client`, so a page with `prerender: false` has no HTML file and a direct link to it returns 404. `pnpm preview` hides this, because it renders pages on request. `pnpm test:sitemap` catches it.
 
 **Titles + meta** live in each page's `+config.ts` (as `title` and `description`) so Vike updates them on both SSR and client-side route changes. Per-page `+Head.vue` files add OG, Twitter, canonical, and JSON-LD (`SoftwareApplication` per calculator, `WebSite` + `Organization` + `WebApplication@graph` on `/`, `FAQPage` on `/fire`).
 
@@ -151,6 +151,6 @@ pnpm build-storybook
 
 ## CI
 
-`.github/workflows/node.yml` runs lint, `format:check`, type-check, build and the unit tests on every pull request and on pushes to `main`, with Node 24. It does not run the Cypress suite.
+`.github/workflows/node.yml` runs lint, `format:check`, type-check, build, the sitemap check and the unit tests on every pull request and on pushes to `main`, with Node 24. It does not run the Cypress suite.
 
 `.github/workflows/chromatic.yml` builds Storybook for a visual check. It runs on demand, when a pull request gets the `visual-review` label, and for each published release.
