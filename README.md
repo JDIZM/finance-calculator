@@ -6,7 +6,7 @@ Five free money calculators that run in your browser: [financecalculator.dev](ht
 
 The site is the demo for [`@jdizm/finance-calculator`](https://github.com/JDIZM/compound-interest), a TypeScript library. Use this repository to see how a Vue app calls the library. If you only want the formulas, install the library from [npm](https://www.npmjs.com/package/@jdizm/finance-calculator).
 
-**Status:** live, with one known problem. Start from the home page, because a direct link to a calculator page shows a 404 error. A reload of that page does the same. The site has no accounts and no server of its own.
+**Status:** live. The site has no accounts and no server of its own.
 
 The results are estimates. They do not include tax or fees, and they are not financial advice.
 
@@ -44,6 +44,7 @@ Open the address that `pnpm dev` prints.
 | `pnpm type-check` | Look for type errors |
 | `pnpm lint` | Run ESLint and fix what it can |
 | `pnpm format` | Format `src/` with Prettier |
+| `pnpm test:sitemap` | Check that the build has a page for each address in the sitemap. Run `pnpm build` first |
 | `pnpm test:unit` | Run the unit tests, with coverage |
 | `pnpm test:e2e` | Run the browser tests with Cypress. Run `pnpm build` first |
 | `pnpm storybook` | Open the component catalogue on port 6006 |
@@ -62,4 +63,4 @@ The site uses [Vue 3](https://vuejs.org/) and TypeScript, with [Vike](https://vi
 
 ## Licence
 
-ISC. There is no licence file in the repository yet.
+[ISC](LICENSE)
